@@ -1,0 +1,5 @@
+{{ if not (has "claude" .instance.runtimes) }}.claude{{ end }}
+{{ if not (has "codex" .instance.runtimes) }}.codex{{ end }}
+{{ if not (has "gemini" .instance.runtimes) }}.gemini{{ end }}
+{{ if not (or (has "codex" .instance.runtimes) (has "gemini" .instance.runtimes)) }}.agents{{ end }}
+{{ if has "gemini" .instance.runtimes }}{{ with lstat (joinPath .chezmoi.homeDir ".gemini") }}{{ if eq .type "symlink" }}{{ fail "~/.gemini is a link, and applying would replace it with a folder. Move it away, then run this again" }}{{ end }}{{ end }}{{ end }}

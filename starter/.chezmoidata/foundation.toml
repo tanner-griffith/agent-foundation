@@ -1,0 +1,4 @@
+# The approved foundation release. Changed only by `instance.sh upgrade <tag>`.
+[foundation]
+version = "unset"
+commit = "unset"

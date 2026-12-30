@@ -1,0 +1,5 @@
+# What makes this instance different. Never shared with another instance.
+[instance]
+name = "example"
+runtimes = ["claude", "codex"] # add "gemini" for Gemini: it gets the shared rules, never instance.md
+foundation = "Projects/agent-foundation" # clone of the foundation, relative to home

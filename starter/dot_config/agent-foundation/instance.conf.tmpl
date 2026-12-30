@@ -1,0 +1,7 @@
+# Written by chezmoi; read by instance.sh. Edit the instance source, not this file.
+name={{ .instance.name }}
+version={{ .foundation.version }}
+commit={{ .foundation.commit }}
+runtimes={{ .instance.runtimes | join " " }}
+foundation={{ joinPath .chezmoi.homeDir .instance.foundation }}
+source={{ .chezmoi.workingTree }}

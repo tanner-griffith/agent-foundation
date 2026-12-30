@@ -1,0 +1,2 @@
+{{ template "instance.md" . }}
+{{ output "git" "--no-replace-objects" "-C" (joinPath .chezmoi.homeDir .instance.foundation) "show" (printf "%s:AGENTS.md" .foundation.commit) -}}

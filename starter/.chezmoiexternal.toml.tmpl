@@ -1,0 +1,18 @@
+# Every skill in the pinned release, for each skill folder the runtimes use. Rendering first writes the release's skills to a local
+# archive named by commit, so this needs no network and a new skill needs no edit here.
+{{- $repo := joinPath .chezmoi.homeDir .instance.foundation }}
+{{- $tar := joinPath .chezmoi.homeDir ".cache/agent-foundation" (printf "%s.tar" .foundation.commit) }}
+{{- $_ := output "sh" "-c" "mkdir -p \"${3%/*}\" && git --no-replace-objects -C \"$1\" archive -o \"$3\" \"$2\" skills" "sh" $repo .foundation.commit $tar }}
+{{- $roots := dict "claude" ".claude/skills" "codex" ".agents/skills" "gemini" ".agents/skills" }}
+{{- $used := list }}
+{{- range .instance.runtimes }}{{ $used = append $used (get $roots .) }}{{ end }}
+{{- range $root := uniq $used }}
+{{- range $skill := output "git" "--no-replace-objects" "-C" $repo "ls-tree" "--name-only" (printf "%s:skills" $.foundation.commit) | trim | splitList "\n" }}
+["{{ $root }}/{{ $skill }}"]
+type = "archive"
+url = "file://{{ $tar }}"
+exact = true
+stripComponents = 2
+include = ["skills/{{ $skill }}/**"]
+{{- end }}
+{{- end }}

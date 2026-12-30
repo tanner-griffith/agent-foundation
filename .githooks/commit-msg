@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+# Refuse a commit unless check.sh passes on exactly the staged files and the message has no private terms.
+# The staged snapshot, not the working tree, is what gets committed.
+set -u
+terms="$(git rev-parse --git-common-dir)/info/private-terms"
+tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT
+git checkout-index -a --prefix="$tmp/" && mkdir -p "$tmp/.git/info"
+[ -f "$terms" ] && cp "$terms" "$tmp/.git/info/private-terms"
+if ! out=$(bash "$tmp/check.sh" "$tmp" 2>&1); then
+  grep FAIL <<<"$out" >&2
+  echo "commit refused: check.sh fails on the staged files; fix and re-stage them" >&2
+  exit 1
+fi
+if grep -v '^#' "$1" | grep -qiF -f <(tr -d '\r' < "$terms" | grep -v '^#' | grep '[^[:space:]]'); then
+  echo "commit refused: the message contains a private term from $terms; reword it" >&2
+  exit 1
+fi

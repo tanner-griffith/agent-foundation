@@ -1,0 +1,12 @@
+{{- /* The shared rules only. Gemini's input goes to Google, so instance.md must not be added here.
+Every install, upgrade and rollback renders this, so it is also where a file of the owner's is protected: it stops
+unless Git holds the file already there, in the foundation named here or the one last installed. */ -}}
+{{- $file := joinPath .chezmoi.homeDir ".gemini/AGENTS.md" }}
+{{- $repo := joinPath .chezmoi.homeDir .instance.foundation }}
+{{- $conf := joinPath .chezmoi.homeDir ".config/agent-foundation/instance.conf" }}
+{{- $yours := output "sh" "-c" `[ -e "$1" ] || [ -L "$1" ] || exit 0
+  id=$(git hash-object --no-filters -- "$1" 2>/dev/null) && for r in "$2" "$(sed -n 's/^foundation=//p' "$3" 2>/dev/null)"; do
+    [ -z "$r" ] || ! git -C "$r" cat-file -e "$id" 2>/dev/null || exit 0
+  done; echo yes` "sh" $file $repo $conf }}
+{{- if $yours }}{{ fail (printf "%s is yours, was edited or is from a release this clone no longer has, and Gemini's shared rules would replace it. Move it somewhere outside ~/.gemini, then run this again" $file) }}{{ end }}
+{{- output "git" "--no-replace-objects" "-C" $repo "show" (printf "%s:AGENTS.md" .foundation.commit) -}}

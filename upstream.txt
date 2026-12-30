@@ -1,0 +1,10 @@
+# Upstream skills this foundation recommends, pinned to the commit that was reviewed.
+# Format: <github repo> <path to skill folder> <40-char commit sha>
+# Install them with the upstream's own installer (one method per agent, never two:
+# two installs load every skill twice). Re-review before bumping a sha.
+mattpocock/skills skills/productivity/grilling 349eb107553f051004ac8fb48323ba4e0e804193
+mattpocock/skills skills/productivity/grill-me 349eb107553f051004ac8fb48323ba4e0e804193
+mattpocock/skills skills/engineering/tdd 349eb107553f051004ac8fb48323ba4e0e804193
+mattpocock/skills skills/engineering/diagnosing-bugs 349eb107553f051004ac8fb48323ba4e0e804193
+mattpocock/skills skills/productivity/handoff 349eb107553f051004ac8fb48323ba4e0e804193
+mattpocock/skills skills/productivity/writing-for-agents 349eb107553f051004ac8fb48323ba4e0e804193
